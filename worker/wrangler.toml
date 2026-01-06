@@ -1,0 +1,10 @@
+name = "formal-letter-api"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# لإضافة مفتاح الـ API بشكل آمن:
+# wrangler secret put GEMINI_API_KEY
+
+[vars]
+# متغيرات عامة (غير سرية)
+MAX_INPUT_LENGTH = "5000"

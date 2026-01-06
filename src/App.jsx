@@ -26,26 +26,27 @@ const SYSTEM_INSTRUCTION = `أنت كاتب رسائل رسمية محترف ب�
 5. أضف العبارات الافتتاحية والختامية المناسبة`
 
 function App() {
+    // تحميل السجل من localStorage عند التهيئة
+    const getInitialHistory = () => {
+        try {
+            const saved = localStorage.getItem('letterHistory')
+            return saved ? JSON.parse(saved) : []
+        } catch (e) {
+            console.error('Error loading history:', e)
+            return []
+        }
+    }
+
     const [inputText, setInputText] = useState('')
     const [result, setResult] = useState('')
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState('')
-    const [history, setHistory] = useState([])
+    const [history, setHistory] = useState(getInitialHistory)
     const [toast, setToast] = useState({ message: '', type: '', show: false })
     const [activeSection, setActiveSection] = useState('home')
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-    useEffect(() => {
-        const saved = localStorage.getItem('letterHistory')
-        if (saved) {
-            try {
-                setHistory(JSON.parse(saved))
-            } catch (e) {
-                console.error('Error loading history:', e)
-            }
-        }
-    }, [])
-
+    // حفظ السجل عند التغيير
     useEffect(() => {
         localStorage.setItem('letterHistory', JSON.stringify(history))
     }, [history])
